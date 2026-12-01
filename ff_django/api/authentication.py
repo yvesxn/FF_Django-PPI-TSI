@@ -3,6 +3,19 @@ from datetime import datetime, timedelta, timezone
 from django.conf import settings
 from rest_framework import authentication, exceptions
 from .models import Administrador
+from drf_spectacular.extensions import OpenApiAuthenticationExtension
+
+
+class AdminJWTAuthenticationScheme(OpenApiAuthenticationExtension):
+    target_class = 'api.authentication.AdminJWTAuthentication'  # ajuste o caminho do módulo se o nome do arquivo for diferente
+    name = 'BearerAuth'
+
+    def get_security_definition(self, auto_schema):
+        return {
+            'type': 'http',
+            'scheme': 'bearer',
+            'bearerFormat': 'JWT',
+        }
 
 
 def gerar_token_admin(admin: Administrador) -> str:
@@ -40,3 +53,4 @@ class AdminJWTAuthentication(authentication.BaseAuthentication):
             raise exceptions.AuthenticationFailed('Administrador não encontrado.')
 
         return (admin, token)
+    

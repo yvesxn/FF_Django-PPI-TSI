@@ -6,6 +6,7 @@ from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from drf_spectacular.utils import extend_schema
 
 from .models import Administrador, Categoria, Marca, Produto, ImagemProduto
 from .serializers import (
@@ -25,6 +26,12 @@ class LoginView(APIView):
     UC07 / RF07 - Acessar Painel Administrativo (Login)
     Endpoint: POST /api/auth/login
     """
+    @extend_schema(
+        request=LoginSerializer,
+        responses={200: AdministradorSerializer},
+        summary="Autenticar administrador",
+        description="Valida e-mail e senha do administrador e retorna o token JWT Bearer."
+    )
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         if not serializer.is_valid():
