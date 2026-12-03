@@ -23,4 +23,6 @@ urlpatterns = [
     path('auth/login', LoginView.as_view(), name='auth-login'),
     path('auth/me', PerfilAdminView.as_view(), name='auth-me'),
     path('', include(router.urls)),
+    path('produtos', ProdutoListCreateView.as_view(), name='produto-list'),
+    path('produtos/<int:id>', ProdutoDetailView.as_view(), name='produto-detail')
 ]

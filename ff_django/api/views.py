@@ -206,3 +206,18 @@ class ProdutoViewSet(viewsets.ModelViewSet):
 
         imagem = serializer.save(produto=produto)
         return Response(ImagemProdutoSerializer(imagem).data, status=status.HTTP_201_CREATED)
+class ProdutoListCreateView(APIView):
+    permission_classes = [AllowAny]  # Ou get_permissions() liberando apenas GET
+
+    @extend_schema(
+        summary="Listar todos os produtos",
+        auth=[],  # Remove o ícone de cadeado especificamente neste GET no Swagger
+    )
+    def get(self, request):
+        # Lógica de listagem pública (sem parâmetro id)
+        ...
+
+    @extend_schema(summary="Cadastrar novo produto")
+    def post(self, request):
+        # Lógica de criação (exige token JWT)
+        ...
