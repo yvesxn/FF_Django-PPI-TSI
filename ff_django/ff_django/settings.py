@@ -103,7 +103,7 @@ TIME_ZONE = 'America/Sao_Paulo'
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = 'static/'
-STATIUC_ROOT = BASE_DIR / 'static'
+STATIUC_ROOT = BASE_DIR / 'staticfiles'
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 if not DEBUG:
