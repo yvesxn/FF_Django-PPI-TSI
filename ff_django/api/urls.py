@@ -8,7 +8,10 @@ from .views import (
     CategoriaViewSet,
     MarcaViewSet,
     ProdutoViewSet,
+    ProdutoListCreateView,
+    ProdutoDetailView,
 )
+
 
 router = DefaultRouter(trailing_slash=False)
 router.register(r'produtos', ProdutoViewSet, basename='produto')
