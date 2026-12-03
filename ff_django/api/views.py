@@ -105,6 +105,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
     """
     RF01, RF02, RF03, RF06 (Público) e RF08 (CRUD Administrativo)
     """
+    queryset = Produto.objects.all()
     serializer_class = ProdutoSerializer
     permission_classes = [IsAdminOrReadOnly]
 
@@ -148,6 +149,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
 
+    @extend_schema(auth=[])
     def retrieve(self, request, *args, **kwargs):
         try:
             produto = Produto.objects.select_related('categoria', 'marca').prefetch_related('imagens').get(
