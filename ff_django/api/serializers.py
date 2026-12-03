@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Administrador, Categoria, Marca, Produto, ImagemProduto
+from drf_spectacular.utils import extend_schema_field
 
 
 class LoginSerializer(serializers.Serializer):
@@ -83,6 +84,7 @@ class ProdutoSerializer(serializers.ModelSerializer):
             'preco': {'error_messages': {'required': 'Preencha todos os campos', 'null': 'Preencha todos os campos'}},
         }
 
+    @extend_schema_field(serializers.CharField(allow_null=True))
     def get_imagem_principal(self, obj):
         img = obj.imagens.filter(principal=True).first() or obj.imagens.first()
         return img.url_imagem if img else None

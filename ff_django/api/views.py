@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.decorators import action
 from drf_spectacular.utils import extend_schema
+from rest_framework import serializers
 
 from .models import Administrador, Categoria, Marca, Produto, ImagemProduto
 from .serializers import (
@@ -19,6 +20,8 @@ from .serializers import (
 )
 from .authentication import gerar_token_admin
 from .permissions import IsAdminOrReadOnly, IsAdminAuthenticated
+from drf_spectacular.utils import extend_schema, extend_schema_view, OpenApiParameter
+from drf_spectacular.types import OpenApiTypes
 
 
 class LoginView(APIView):
@@ -67,6 +70,7 @@ class LoginView(APIView):
 
 class PerfilAdminView(APIView):
     """Verifica sessão do administrador autenticado."""
+    serializer_class = AdministradorSerializer
     permission_classes = [IsAdminAuthenticated]
 
     def get(self, request):
@@ -86,7 +90,22 @@ class MarcaViewSet(viewsets.ModelViewSet):
     serializer_class = MarcaSerializer
     permission_classes = [IsAdminOrReadOnly]
 
-
+@extend_schema_view(
+    retrieve=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
+    update=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
+    partial_update=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
+    destroy=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
+)
+@extend_schema(
+    parameters=[
+        OpenApiParameter(
+            name='id',
+            type=OpenApiTypes.INT,
+            location=OpenApiParameter.PATH,
+            description='ID do produto',
+        )
+    ]
+)
 class ProdutoViewSet(viewsets.ModelViewSet):
     """
     RF01, RF02, RF03, RF06 (Público) e RF08 (CRUD Administrativo)
