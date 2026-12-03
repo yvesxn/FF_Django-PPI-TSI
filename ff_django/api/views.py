@@ -93,10 +93,19 @@ class MarcaViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
 
 @extend_schema_view(
-    retrieve=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
-    update=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
-    partial_update=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
-    destroy=extend_schema(parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH)]),
+    retrieve=extend_schema(
+        auth=[],
+        parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH, description='ID do produto')]
+    ),
+    update=extend_schema(
+        parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH, description='ID do produto')]
+    ),
+    partial_update=extend_schema(
+        parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH, description='ID do produto')]
+    ),
+    destroy=extend_schema(
+        parameters=[OpenApiParameter('id', OpenApiTypes.INT, OpenApiParameter.PATH, description='ID do produto')]
+    ),
 )
 @extend_schema(
     parameters=[
@@ -114,11 +123,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
     """
     serializer_class = ProdutoSerializer
     permission_classes = [IsAdminOrReadOnly]
-    def get_permissions(self):
-        if self.request.method == 'GET':
-            return [AllowAny()]
-        return [IsAuthenticated()]
-    
+
     def get_queryset(self):
         queryset = Produto.objects.select_related('categoria', 'marca').prefetch_related('imagens')
         is_admin = isinstance(self.request.user, Administrador)
@@ -159,6 +164,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
 
         return queryset
 
+    @extend_schema(auth=[])
     def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         serializer = self.get_serializer(queryset, many=True)
@@ -186,6 +192,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
         serializer = self.get_serializer(produto)
         return Response(serializer.data)
 
+    @extend_schema(auth=[])
     @action(detail=False, methods=['get'], url_path='destaques')
     def destaques(self, request):
         """RF01 / UC01 - Retorna os produtos mais recentes disponíveis para a Homepage."""
@@ -206,6 +213,7 @@ class ProdutoViewSet(viewsets.ModelViewSet):
 
         imagem = serializer.save(produto=produto)
         return Response(ImagemProdutoSerializer(imagem).data, status=status.HTTP_201_CREATED)
+    
 class ProdutoListCreateView(APIView):
     permission_classes = [AllowAny]  # Ou get_permissions() liberando apenas GET
 
