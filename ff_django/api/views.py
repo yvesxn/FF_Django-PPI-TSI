@@ -8,6 +8,8 @@ from rest_framework.response import Response
 from rest_framework.decorators import action
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
+from rest_framework.permissions import AllowAny, IsAuthenticated
+
 
 from .models import Administrador, Categoria, Marca, Produto, ImagemProduto
 from .serializers import (
@@ -112,7 +114,11 @@ class ProdutoViewSet(viewsets.ModelViewSet):
     """
     serializer_class = ProdutoSerializer
     permission_classes = [IsAdminOrReadOnly]
-
+    def get_permissions(self):
+        if self.request.method == 'GET':
+            return [AllowAny()]
+        return [IsAuthenticated()]
+    
     def get_queryset(self):
         queryset = Produto.objects.select_related('categoria', 'marca').prefetch_related('imagens')
         is_admin = isinstance(self.request.user, Administrador)
