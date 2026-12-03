@@ -51,11 +51,11 @@ import os
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.getenv('DB_NAME', 'ff_django'),
-        'USER': os.getenv('DB_USER', 'root'),
-        'PASSWORD': os.getenv('DB_PASSWORD', ''),
-        'HOST': os.getenv('DB_HOST', '127.0.0.1'),
-        'PORT': os.getenv('DB_PORT', '3306'),
+        'NAME': os.getenv('DB_NAME', 'ffdjango_secondfur'),
+        'USER': os.getenv('DB_USER', 'ffdjango_secondfur'),
+        'PASSWORD': os.getenv('DB_PASSWORD', '91f6f7f2fc639284818d49ea49a12a1b73ae123b'),
+        'HOST': os.getenv('DB_HOST', 'gkekf3.h.filess.io'),
+        'PORT': os.getenv('DB_PORT', '61032'),
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         },
