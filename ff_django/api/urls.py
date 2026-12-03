@@ -16,6 +16,8 @@ router.register(r'categorias', CategoriaViewSet, basename='categoria')
 router.register(r'marcas', MarcaViewSet, basename='marca')
 
 urlpatterns = [
+    path('', RedirectView.as_view(url='/api/docs/', permanent=False)),
+    path('api/', include('api.urls')),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
     path('docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
