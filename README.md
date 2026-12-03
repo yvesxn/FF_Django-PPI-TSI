@@ -157,7 +157,7 @@ A validação funcional e de segurança da API em produção é realizada direta
      ```json
      {
        "email": "admin@ffimports.com",
-       "senha": "******"
+       "senha": "123456"
      }
      ```
    * Copie o valor do campo `token` retornado na resposta `200 OK`.
