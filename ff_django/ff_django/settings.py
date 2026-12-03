@@ -86,6 +86,7 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'F&F Imports API',
     'DESCRIPTION': 'Documentação oficial da API RESTful do catálogo e painel administrativo da F&F Imports.',
     'VERSION': '1.0.0',
+    'REDOC_DIST': 'https://cdn.jsdelivr.net/npm/redoc@2.1.5',
     'SERVE_INCLUDE_SCHEMA': False,
     'SECURITY': [{'BearerAuth': []}],
     'APPEND_COMPONENTS': {
